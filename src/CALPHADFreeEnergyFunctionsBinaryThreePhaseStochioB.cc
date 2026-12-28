@@ -13,7 +13,7 @@ CALPHADFreeEnergyFunctionsBinaryThreePhaseStochioB::
         const EnergyInterpolationType energy_interp_func_type,
         const ConcInterpolationType conc_interp_func_type)
     : CALPHADFreeEnergyFunctionsBinaryThreePhase(
-          input_db, newton_db, energy_interp_func_type, conc_interp_func_type),
+        input_db, newton_db, energy_interp_func_type, conc_interp_func_type),
       cB_(cB)
 {
 }

@@ -163,8 +163,8 @@ int main(int argc, char* argv[])
                    map(tofrom : xdev) \
                    map(to : fA, fB, Lmix_L, Lmix_A) \
                    map(to : RT) \
-                   map(from : nits)                                                     \
-// clang-format on
+                   map(from : nits)
+        // clang-format on
         {
 #pragma omp teams distribute parallel for
             for (int i = 0; i < N; i++)

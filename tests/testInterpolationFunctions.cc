@@ -7,7 +7,7 @@
 
 TEST_CASE("Interpolation functions", "[interpolation]")
 {
-    double (*fun_ptr_arr_[3])(const double){ Thermo4PFM::linear_interp_func,
+    double (*fun_ptr_arr_[3])(const double) { Thermo4PFM::linear_interp_func,
         Thermo4PFM::pbg_interp_func, Thermo4PFM::harmonic_interp_func };
 
     // make sure all the functions equal 0.5 for phi=0.5

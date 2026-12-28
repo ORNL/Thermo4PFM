@@ -51,12 +51,12 @@ void CALPHADTieLineConcSolverTernary::RHS(
                       + (1.0 - cL[0] - cL[1]) * fC_[0]
                       + CALPHADcomputeFIdealMixTernary(RT_, cL[0], cL[1])
                       + CALPHADcomputeFMixTernary(
-                            L_AB_L_, L_AC_L_, L_BC_L_, L_ABC_L_, cL[0], cL[1]);
+                          L_AB_L_, L_AC_L_, L_BC_L_, L_ABC_L_, cL[0], cL[1]);
     const double fS = cS[0] * fA_[1] + cS[1] * fB_[1]
                       + (1.0 - cS[0] - cS[1]) * fC_[1]
                       + CALPHADcomputeFIdealMixTernary(RT_, cS[0], cS[1])
                       + CALPHADcomputeFMixTernary(
-                            L_AB_S_, L_AC_S_, L_BC_S_, L_ABC_S_, cS[0], cS[1]);
+                          L_AB_S_, L_AC_S_, L_BC_S_, L_ABC_S_, cS[0], cS[1]);
     fvec[0]
         = fL - fS - (cL[0] - cS[0]) * dfLdciL[0] - (cL[1] - cS[1]) * dfLdciL[1];
 

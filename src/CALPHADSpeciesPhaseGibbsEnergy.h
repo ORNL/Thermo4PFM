@@ -25,7 +25,7 @@ private:
         expansion_[MAXNINTERVALS];
 
 public:
-    CALPHADSpeciesPhaseGibbsEnergy() {}
+    CALPHADSpeciesPhaseGibbsEnergy() { }
 
     ~CALPHADSpeciesPhaseGibbsEnergy() { delete[] name_; }
 

@@ -68,11 +68,11 @@ void CALPHADConcSolverBinary2Ph1Sl::computeDxiDc(
     // loop over phases
     dxidc[0] = RTinv_
                * CALPHADcomputeFMix_deriv2Binary(
-                     Lmix_L_[0], Lmix_L_[1], Lmix_L_[2], Lmix_L_[3], c[0]);
+                   Lmix_L_[0], Lmix_L_[1], Lmix_L_[2], Lmix_L_[3], c[0]);
 
     dxidc[1] = RTinv_
                * CALPHADcomputeFMix_deriv2Binary(
-                     Lmix_A_[0], Lmix_A_[1], Lmix_A_[2], Lmix_A_[3], c[1]);
+                   Lmix_A_[0], Lmix_A_[1], Lmix_A_[2], Lmix_A_[3], c[1]);
 }
 
 //=======================================================================
@@ -96,10 +96,10 @@ void CALPHADConcSolverBinary2Ph1Sl::Jacobian(
 
     fjac[1][0] = (p_[0] + q_[0])
                  * (dxidc[0] + q_[0] * xlogx_deriv2(ypp_A[0])
-                       + q_[0] * xlogx_deriv2(1. - ypp_A[0]));
+                     + q_[0] * xlogx_deriv2(1. - ypp_A[0]));
     fjac[1][1] = (p_[1] + q_[1])
                  * (-dxidc[1] - q_[1] * xlogx_deriv2(ypp_A[1])
-                       - q_[1] * xlogx_deriv2(1. - ypp_A[1]));
+                     - q_[1] * xlogx_deriv2(1. - ypp_A[1]));
 }
 
 // set values of internal variables used to evaluate

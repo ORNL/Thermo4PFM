@@ -49,8 +49,8 @@ int main(int argc, char* argv[])
     // initial guesses
     double init_guess[5] = { 0.5, 0.05, 0.6, 0.01, 0.5 };
     double lceq[5]       = { init_guess[0], init_guess[1], // liquid
-        init_guess[2], init_guess[3], // solid
-        init_guess[4] };
+              init_guess[2], init_guess[3], // solid
+              init_guess[4] };
     std::cout << "========" << std::endl;
     std::cout << "Tie line" << std::endl;
     bool found_ceq

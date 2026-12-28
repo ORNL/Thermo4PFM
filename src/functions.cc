@@ -9,7 +9,7 @@ namespace Thermo4PFM
 #pragma omp declare target
 #endif
 static double (*fun_ptr_arr[3])(
-    const double){ linear_interp_func, pbg_interp_func, harmonic_interp_func };
+    const double) { linear_interp_func, pbg_interp_func, harmonic_interp_func };
 
 double interp_func(EnergyInterpolationType type, const double phi)
 {

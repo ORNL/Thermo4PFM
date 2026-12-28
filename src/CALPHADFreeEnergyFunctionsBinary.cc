@@ -111,7 +111,7 @@ double CALPHADFreeEnergyFunctionsBinary::computeFreeEnergy(
                 + (1. - conc[0]) * g_species[1].fenergy(temperature)
                 + CALPHADcomputeFMixBinary(l0, l1, l2, l3, conc[0])
                 + CALPHADcomputeFIdealMixBinary(
-                      GASCONSTANT_R_JPKPMOL * temperature, conc[0]);
+                    GASCONSTANT_R_JPKPMOL * temperature, conc[0]);
 
     // subtract -mu*c to get grand potential
     if (gp)
@@ -157,7 +157,7 @@ void CALPHADFreeEnergyFunctionsBinary::computeDerivFreeEnergy(
                     - g_species[1].fenergy(temperature))
                 + CALPHADcomputeFMix_derivBinary(l0, l1, l2, l3, conc[0])
                 + CALPHADcomputeFIdealMix_derivBinary(
-                      GASCONSTANT_R_JPKPMOL * temperature, conc[0]);
+                    GASCONSTANT_R_JPKPMOL * temperature, conc[0]);
 
     deriv[0] = mu;
 }

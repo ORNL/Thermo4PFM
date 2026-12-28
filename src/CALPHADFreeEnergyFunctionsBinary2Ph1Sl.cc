@@ -130,7 +130,7 @@ double CALPHADFreeEnergyFunctionsBinary2Ph1Sl::computeFreeEnergy(
                     + (1. - ypp_A) * g_species[1].fenergy(temperature)
                     + CALPHADcomputeFMixBinary(l0, l1, l2, l3, ypp_A)
                     + CALPHADcomputeFIdealMixBinary(
-                          GASCONSTANT_R_JPKPMOL * temperature, ypp_A))
+                        GASCONSTANT_R_JPKPMOL * temperature, ypp_A))
                 / (p + q);
 
     // subtract -mu*c to get grand potential
@@ -190,7 +190,7 @@ void CALPHADFreeEnergyFunctionsBinary2Ph1Sl::computeDerivFreeEnergy(
                     - g_species[1].fenergy(temperature))
                 + CALPHADcomputeFMix_derivBinary(l0, l1, l2, l3, ypp_A)
                 + CALPHADcomputeFIdealMix_derivBinary(
-                      GASCONSTANT_R_JPKPMOL * temperature, ypp_A);
+                    GASCONSTANT_R_JPKPMOL * temperature, ypp_A);
 
     deriv[0] = mu;
 }
@@ -232,7 +232,7 @@ void CALPHADFreeEnergyFunctionsBinary2Ph1Sl::computeSecondDerivativeFreeEnergy(
 
     d2fdc2[0] = (p + q)
                 * (CALPHADcomputeFMix_deriv2Binary(l0, l1, l2, l3, ypp_A)
-                      + CALPHADcomputeFIdealMix_deriv2Binary(rt, ypp_A));
+                    + CALPHADcomputeFIdealMix_deriv2Binary(rt, ypp_A));
 }
 
 //=======================================================================
