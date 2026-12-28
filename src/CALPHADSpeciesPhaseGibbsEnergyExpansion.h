@@ -12,7 +12,7 @@ template <typename ScalarType>
 class CALPHADSpeciesPhaseGibbsEnergyExpansion
 {
 public:
-    CALPHADSpeciesPhaseGibbsEnergyExpansion(){};
+    CALPHADSpeciesPhaseGibbsEnergyExpansion() {};
     void init(const ScalarType a, const ScalarType b, const ScalarType c,
         const ScalarType d2, const ScalarType d3, const ScalarType d4,
         const ScalarType d7, const ScalarType dm1, const ScalarType dm9);

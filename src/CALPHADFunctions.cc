@@ -1,7 +1,7 @@
 #include "CALPHADFunctions.h"
 #include "xlogx.h"
 
-//#include <cassert>
+// #include <cassert>
 
 namespace pt = boost::property_tree;
 
@@ -20,7 +20,7 @@ double CALPHADcomputeFMixBinary(const CalphadDataType l0,
     double fmix
         = conc * (1.0 - conc)
           * (l0 + l1 * two_c_minus_one + l2 * two_c_minus_one * two_c_minus_one
-                + l3 * two_c_minus_one * two_c_minus_one * two_c_minus_one);
+              + l3 * two_c_minus_one * two_c_minus_one * two_c_minus_one);
 
     return fmix;
 }
@@ -34,12 +34,11 @@ double CALPHADcomputeFMix_derivBinary(const CalphadDataType l0,
     double fmix_deriv
         = conc * (1.0 - conc)
               * (2.0 * l1 + 4.0 * l2 * two_c_minus_one
-                    + 6.0 * l3 * two_c_minus_one * two_c_minus_one)
+                  + 6.0 * l3 * two_c_minus_one * two_c_minus_one)
           - two_c_minus_one
                 * (l0 + l1 * two_c_minus_one
-                      + l2 * two_c_minus_one * two_c_minus_one
-                      + l3 * two_c_minus_one * two_c_minus_one
-                            * two_c_minus_one);
+                    + l2 * two_c_minus_one * two_c_minus_one
+                    + l3 * two_c_minus_one * two_c_minus_one * two_c_minus_one);
 
     return fmix_deriv;
 }
@@ -52,7 +51,7 @@ double CALPHADcomputeFMix_deriv2Binary(const CalphadDataType l0,
     double fmix_deriv2
         = -2.
           * (l0 + l1 * (-3. + 6. * conc) + l2 * (5. - 24. * conc + 24. * conc2)
-                + l3 * (-7. + 54. * conc - 120. * conc2 + 80. * conc2 * conc));
+              + l3 * (-7. + 54. * conc - 120. * conc2 + 80. * conc2 * conc));
 
     return fmix_deriv2;
 }

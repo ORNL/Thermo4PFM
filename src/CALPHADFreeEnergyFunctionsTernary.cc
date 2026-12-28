@@ -246,7 +246,7 @@ double CALPHADFreeEnergyFunctionsTernary::computeFreeEnergy(
                 + conc2 * g_species[2].fenergy(temperature)
                 + CALPHADcomputeFMixTernary(lAB, lAC, lBC, lABC, conc0, conc1)
                 + CALPHADcomputeFIdealMixTernary(
-                      GASCONSTANT_R_JPKPMOL * temperature, conc0, conc1);
+                    GASCONSTANT_R_JPKPMOL * temperature, conc0, conc1);
 
     // subtract -mu*c to get grand potential
     if (gp)
@@ -320,11 +320,11 @@ void CALPHADFreeEnergyFunctionsTernary::computeSecondDerivativeFreeEnergy(
     double* d2fdc2)
 {
     CalphadDataType lAB[4]  = { lmix0ABPhase(pi, temp), lmix1ABPhase(pi, temp),
-        lmix2ABPhase(pi, temp), lmix3ABPhase(pi, temp) };
+         lmix2ABPhase(pi, temp), lmix3ABPhase(pi, temp) };
     CalphadDataType lAC[4]  = { lmix0ACPhase(pi, temp), lmix1ACPhase(pi, temp),
-        lmix2ACPhase(pi, temp), lmix3ACPhase(pi, temp) };
+         lmix2ACPhase(pi, temp), lmix3ACPhase(pi, temp) };
     CalphadDataType lBC[4]  = { lmix0BCPhase(pi, temp), lmix1BCPhase(pi, temp),
-        lmix2BCPhase(pi, temp), lmix3BCPhase(pi, temp) };
+         lmix2BCPhase(pi, temp), lmix3BCPhase(pi, temp) };
     CalphadDataType lABC[3] = { lmix0ABCPhase(pi, temp),
         lmix1ABCPhase(pi, temp), lmix2ABCPhase(pi, temp) };
     const double rt         = GASCONSTANT_R_JPKPMOL * temp;

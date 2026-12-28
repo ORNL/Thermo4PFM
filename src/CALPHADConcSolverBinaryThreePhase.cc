@@ -102,15 +102,15 @@ void CALPHADConcSolverBinaryThreePhase::computeDxiDc(
     // loop over phases
     dxidc[0] = EQSCALING
                * CALPHADcomputeFMix_deriv2Binary(
-                     Lmix_L_[0], Lmix_L_[1], Lmix_L_[2], Lmix_L_[3], c[0]);
+                   Lmix_L_[0], Lmix_L_[1], Lmix_L_[2], Lmix_L_[3], c[0]);
 
     dxidc[1] = EQSCALING
                * CALPHADcomputeFMix_deriv2Binary(
-                     Lmix_S0_[0], Lmix_S0_[1], Lmix_S0_[2], Lmix_S0_[3], c[1]);
+                   Lmix_S0_[0], Lmix_S0_[1], Lmix_S0_[2], Lmix_S0_[3], c[1]);
 
     dxidc[2] = EQSCALING
                * CALPHADcomputeFMix_deriv2Binary(
-                     Lmix_S1_[0], Lmix_S1_[1], Lmix_S1_[2], Lmix_S1_[3], c[2]);
+                   Lmix_S1_[0], Lmix_S1_[1], Lmix_S1_[2], Lmix_S1_[3], c[2]);
 }
 
 //=======================================================================
