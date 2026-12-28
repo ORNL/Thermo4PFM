@@ -33,6 +33,10 @@ void read_optional(pt::ptree& db, const std::string key,
             coeffs.push_back(v.second.get_value<double>());
         }
         assert(nintervals == coeffs.size());
+        if (nintervals != coeffs.size())
+            CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \""
+                              << key << "\" needs " << nintervals
+                              << " values, found " << coeffs.size());
     }
     else
     {
@@ -56,6 +60,10 @@ void CALPHADSpeciesPhaseGibbsEnergy::initialize(
     size_t ntc = tmp.size();
     assert(ntc > 1);
     assert(ntc < MAXNINTERVALS + 2);
+    if (ntc < 2 || ntc > MAXNINTERVALS + 1)
+        CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \"Tc\" in "
+                          << name << " needs 2 to " << MAXNINTERVALS + 1
+                          << " values, found " << ntc);
 
     for (size_t i = 0; i < ntc; i++)
         tc_[i] = tmp[i];
@@ -68,6 +76,10 @@ void CALPHADSpeciesPhaseGibbsEnergy::initialize(
     }
     const size_t nintervals = a.size();
     assert(nintervals == ntc - 1);
+    if (nintervals != ntc - 1)
+        CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \"a\" in "
+                          << name << " needs " << ntc - 1 << " values, found "
+                          << nintervals);
 
     std::vector<double> b;
     for (pt::ptree::value_type& v : db.get_child("b"))
@@ -75,6 +87,10 @@ void CALPHADSpeciesPhaseGibbsEnergy::initialize(
         b.push_back(v.second.get_value<double>());
     }
     assert(nintervals == b.size());
+    if (nintervals != b.size())
+        CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \"b\" in "
+                          << name << " needs " << nintervals
+                          << " values, found " << b.size());
 
     std::vector<double> c;
     for (pt::ptree::value_type& v : db.get_child("c"))
@@ -82,6 +98,10 @@ void CALPHADSpeciesPhaseGibbsEnergy::initialize(
         c.push_back(v.second.get_value<double>());
     }
     assert(nintervals == c.size());
+    if (nintervals != c.size())
+        CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \"c\" in "
+                          << name << " needs " << nintervals
+                          << " values, found " << c.size());
 
     std::vector<double> d2;
     for (pt::ptree::value_type& v : db.get_child("d2"))
@@ -89,6 +109,10 @@ void CALPHADSpeciesPhaseGibbsEnergy::initialize(
         d2.push_back(v.second.get_value<double>());
     }
     assert(nintervals == d2.size());
+    if (nintervals != d2.size())
+        CALPHAD4PFM_ERROR("CALPHADSpeciesPhaseGibbsEnergy: \"d2\" in "
+                          << name << " needs " << nintervals
+                          << " values, found " << d2.size());
 
     std::vector<double> d3;
     read_optional(db, "d3", d3, nintervals);

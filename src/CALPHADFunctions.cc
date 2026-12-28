@@ -2,6 +2,8 @@
 #include "xlogx.h"
 
 // #include <cassert>
+#include <cstdlib>
+#include <iostream>
 
 namespace pt = boost::property_tree;
 
@@ -279,6 +281,17 @@ void CALPHADcomputeFIdealMix_derivTernary(
 #pragma omp end declare target
 #endif
 
+// Reject a database list longer than the fixed coefficient row it fills
+static void checkLmixLength(const char* key, const int n)
+{
+    if (n >= MAX_POL_T_INDEX)
+    {
+        std::cerr << "ERROR in readLmixBinary: \"" << key << "\" has more than "
+                  << MAX_POL_T_INDEX << " coefficients" << std::endl;
+        abort();
+    }
+}
+
 void readLmixBinary(
     pt::ptree& db, CalphadDataType LmixPhase[4][MAX_POL_T_INDEX])
 {
@@ -286,6 +299,7 @@ void readLmixBinary(
         int i = 0;
         for (pt::ptree::value_type& v : db.get_child("L0"))
         {
+            checkLmixLength("L0", i);
             LmixPhase[0][i] = v.second.get_value<CalphadDataType>();
             i++;
         }
@@ -296,6 +310,7 @@ void readLmixBinary(
         int i = 0;
         for (pt::ptree::value_type& v : db.get_child("L1"))
         {
+            checkLmixLength("L1", i);
             LmixPhase[1][i] = v.second.get_value<CalphadDataType>();
             i++;
         }
@@ -310,6 +325,7 @@ void readLmixBinary(
             int i = 0;
             for (pt::ptree::value_type& v : db.get_child("L2"))
             {
+                checkLmixLength("L2", i);
                 LmixPhase[2][i] = v.second.get_value<CalphadDataType>();
                 i++;
             }
@@ -330,6 +346,7 @@ void readLmixBinary(
             int i = 0;
             for (pt::ptree::value_type& v : db.get_child("L3"))
             {
+                checkLmixLength("L3", i);
                 LmixPhase[3][i] = v.second.get_value<CalphadDataType>();
                 i++;
             }
