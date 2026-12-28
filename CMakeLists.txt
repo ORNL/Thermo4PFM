@@ -14,6 +14,8 @@ find_package(Boost)
 if(Boost_FOUND)
   include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
 endif()
+# to suppress boost dprecation notice from older boost versions
+add_compile_definitions(BOOST_BIND_GLOBAL_PLACEHOLDERS)
 
 #OpenMP
 find_package(OpenMP REQUIRED)
