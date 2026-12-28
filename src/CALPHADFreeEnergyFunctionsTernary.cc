@@ -11,13 +11,26 @@
 #include <boost/property_tree/json_parser.hpp>
 
 #include <cmath>
+#include <cstdlib>
 #include <iomanip>
+#include <iostream>
 #include <string>
 
 namespace pt = boost::property_tree;
 
 namespace Thermo4PFM
 {
+
+// Reject a database list longer than the fixed coefficient row it fills
+static void checkLmixLength(const char* key, const int n)
+{
+    if (n >= 2)
+    {
+        std::cerr << "ERROR in readLmixTernaryParameters: \"" << key
+                  << "\" has more than 2 coefficients" << std::endl;
+        abort();
+    }
+}
 
 void readLmixTernaryParameters(
     pt::ptree& Lmix_db, CalphadDataType LmixABC[3][2])
@@ -30,6 +43,7 @@ void readLmixTernaryParameters(
             int i = 0;
             for (pt::ptree::value_type& v : Lmix_db.get_child("L0"))
             {
+                checkLmixLength("L0", i);
                 LmixABC[0][i] = v.second.get_value<CalphadDataType>();
                 i++;
             }
@@ -43,6 +57,7 @@ void readLmixTernaryParameters(
             int i = 0;
             for (pt::ptree::value_type& v : Lmix_db.get_child("L1"))
             {
+                checkLmixLength("L1", i);
                 LmixABC[1][i] = v.second.get_value<CalphadDataType>();
                 i++;
             }
@@ -56,6 +71,7 @@ void readLmixTernaryParameters(
             int i = 0;
             for (pt::ptree::value_type& v : Lmix_db.get_child("L2"))
             {
+                checkLmixLength("L2", i);
                 LmixABC[2][i] = v.second.get_value<CalphadDataType>();
                 i++;
             }
